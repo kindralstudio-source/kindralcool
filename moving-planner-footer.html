@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kindral footer</title><style>
+:root{--bg:#F5EEE6;--c1:#EEE2D5;--c2:#E3CDB8;--c3:#C8A98B;--acc:#B08968;--deep:#8A6A4F;--ink:#5E4632;--mid:#9C7A5E}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:transparent}
+body{font-family:Georgia,"Times New Roman",serif;color:var(--ink);overflow:hidden}
+a{color:inherit;text-decoration:none}
+.bar{display:flex;align-items:stretch;height:100vh;min-height:150px;background:var(--bg);border-radius:20px;overflow:hidden;container-type:inline-size}
+.side{position:relative;display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);min-width:0;padding:clamp(10px,2vh,22px) clamp(14px,2.6vw,36px);transition:background .25s}
+.side:hover,.side:focus-visible{background:var(--c1);outline:none}
+.l{flex:1.3 1 0}.r{flex:1 1 0}.r .tx{min-width:200px}
+.dv{flex:0 0 1px;margin:18px 0;background:var(--c2)}
+.img{flex:0 0 auto;height:88%;max-height:300px;display:flex;align-items:center;justify-content:center;position:relative}
+.img img{height:100%;width:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.14));transition:transform .35s}
+.side:hover .img img{transform:translateY(-4px) rotate(-1deg)}
+.r .img{height:auto;width:42%;max-width:340px;flex:0 1 42%}.r .img img{width:100%;height:auto}
+.halo{position:absolute;inset:8% -6%;border-radius:999px 999px 18px 18px;background:var(--c2);z-index:-1}
+.img{z-index:0}
+.tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:clamp(4px,.7vh,8px)}
+.kick{font-size:clamp(9px,.95vw,11px);letter-spacing:.3em;text-transform:uppercase;color:var(--mid);display:flex;align-items:center;gap:8px}
+.kick svg{width:clamp(14px,1.4vw,18px);height:clamp(14px,1.4vw,18px);stroke:var(--acc)}
+h2{font-weight:400;font-style:italic;font-size:clamp(18px,2.5vw,32px);line-height:1.1}
+h2 em{color:var(--deep)}
+.line{font-size:clamp(11px,1.15vw,14px);font-style:italic;color:var(--mid);line-height:1.4;max-width:52ch}
+.mods{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.mods i{font-style:normal;font-size:clamp(10px,.95vw,12px);padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--c2);color:var(--deep);white-space:nowrap}
+.go{align-self:flex-start;font-size:clamp(11px,1.15vw,13.5px);font-style:italic;color:var(--deep);border-bottom:1px solid var(--c3);padding-bottom:1px;margin-top:4px;white-space:nowrap;transition:border-color .2s}
+.side:hover .go{border-color:var(--deep)}
+.ar{display:inline-block;transition:transform .2s}.side:hover .ar{transform:translateX(3px)}
+.stat{display:flex;gap:clamp(10px,1.6vw,22px);margin-top:2px}
+.stat div{font-size:clamp(10px,.95vw,12px);color:var(--mid);font-style:italic}
+.stat b{display:block;font-style:normal;font-weight:400;font-size:clamp(16px,1.9vw,24px);color:var(--deep)}
+@container (max-width:1100px){.mods i:nth-child(n+5){display:none}.r .img{display:none}}
+@container (max-width:820px){.mods,.stat{display:none}.r .img{display:none}}
+@container (max-width:600px){.bar{flex-direction:column;height:auto;min-height:0}.dv{margin:0 18px;flex:0 0 1px;height:1px}.line{display:none}.img{height:120px}.side{padding:12px 16px}}
+@media (prefers-reduced-motion:reduce){.img img,.ar{transition:none}}
+</style></head><body>
+<div class="bar">
+<a class="side l" href="https://kindral.gumroad.com/l/moving-planner" target="_blank" rel="noopener">
+ <div class="img"><span class="halo"></span><img src="moving-planner-tablet.png" alt="Moving Planner: Local or Abroad dashboard on a tablet"></div>
+ <div class="tx">
+  <div class="kick"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />
+  <path d="M12 22V12" />
+  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />
+  <path d="m7.5 4.27 9 5.15" /></svg>the complete system</div>
+  <h2>ready for the <em>full</em> Moving Planner: Local or Abroad?</h2>
+  <div class="line">A week-by-week timeline, numbered boxes, budget, quotes and your first 90 days.</div>
+  <div class="mods"><i>Timeline</i><i>Packing</i><i>Budget</i><i>Movers</i><i>Utilities</i><i>Documents</i><i>First 90 Days</i></div>
+  <span class="go">See the Moving Planner: Local or Abroad <span class="ar">&rarr;</span></span>
+ </div>
+</a>
+<div class="dv"></div>
+<a class="side r" href="https://kindral.gumroad.com/l/home-family-collection" target="_blank" rel="noopener">
+ <div class="img"><img src="home-family-collection-fan.png" alt="Seven Kindral home and family planners"></div>
+ <div class="tx">
+  <div class="kick">the whole set</div>
+  <h2>or get <em>all seven</em></h2>
+  <div class="line">Home, family, pets, moving, car, caregiving and renovation. Each one a complete system on its own.</div>
+  <div class="stat"><div><b>7</b>planners</div><div><b>53</b>linked databases</div><div><b>1</b>calm style</div></div>
+  <span class="go">See the Home &amp; Family Collection <span class="ar">&rarr;</span></span>
+ </div>
+</a>
+</div>
+</body></html>
