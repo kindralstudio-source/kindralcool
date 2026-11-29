@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day Shape</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f2fc;--card:#fffdfe;--ink:#2f2346;--muted:#7a6c92;--accent:#7b5ea7;--soft:#e6dcf3;--line:#d9cdea}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent;font-family:'Lora',Georgia,serif;color:var(--ink)}
+.wrap{padding:10px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px 22px;max-width:520px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.day{font-size:20px;font-weight:600;letter-spacing:.2px}
+.time{font-size:15px;color:var(--muted)}
+.bar{margin:16px 0 8px;height:14px;border-radius:99px;background:var(--soft);overflow:hidden}
+.fill{height:100%;background:var(--accent);border-radius:99px;transition:width .6s ease}
+.left{font-size:14px;color:var(--muted)}
+.left b{color:var(--ink);font-weight:600}
+.perm{margin-top:16px;padding-top:14px;border-top:1.5px solid var(--soft);font-style:italic;font-size:17px;line-height:1.45;color:var(--accent)}
+.tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-style:normal}
+</style></head><body><div class="wrap"><div class="card">
+<div class="top"><div class="day" id="day"></div><div class="time" id="time"></div></div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<div class="left" id="left"></div>
+<div class="perm"><div class="tag">Today's permission</div><div id="perm"></div></div>
+</div></div>
+<script>
+const lines=["Three things is a full day.","Someday is a real plan.","Rest is on the list too.","Done is better than perfect.","You can start small and still count it.","A slow day is still a day you showed up.","Nothing here is overdue. Just moved.","Pick one. The rest can wait.","Good enough is good enough.","You do not have to earn a break.","Plans can change. That is the point of Soon.","Half done is more than not started.","Today can be a two-minute-tasks kind of day.","Leave something for tomorrow.","You are allowed to cross it off and stop."];
+function tick(){
+ const n=new Date();
+ document.getElementById('day').textContent=n.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
+ document.getElementById('time').textContent=n.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+ const start=7*60,end=23*60,mins=n.getHours()*60+n.getMinutes();
+ const used=Math.min(Math.max((mins-start)/(end-start),0),1);
+ const left=Math.max(end-Math.max(mins,start),0);
+ document.getElementById('fill').style.width=(100-used*100)+'%';
+ const h=Math.floor(left/60),m=left%60;
+ document.getElementById('left').innerHTML = mins<start ? 'The day has not started yet. <b>No rush.</b>' : left===0 ? 'The day is done. <b>Whatever you did counts.</b>' : '<b>'+(h?h+'h ':'')+m+'m</b> of awake time left today';
+ const doy=Math.floor((n-new Date(n.getFullYear(),0,0))/864e5);
+ document.getElementById('perm').textContent=lines[doy%lines.length];
+}
+tick();setInterval(tick,30000);
+</script></body></html>

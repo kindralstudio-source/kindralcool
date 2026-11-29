@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pick One</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--card:#fffdfe;--ink:#2f2346;--muted:#7a6c92;--accent:#7b5ea7;--soft:#e6dcf3;--line:#d9cdea;--spark:#9b7fc7}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent;font-family:'Lora',Georgia,serif;color:var(--ink)}
+.wrap{padding:10px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px 22px;max-width:520px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.hi{font-size:20px;font-weight:600;letter-spacing:.2px}
+.day{font-size:15px;color:var(--muted)}
+.tag{margin-top:16px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.pick{margin-top:8px;min-height:52px;font-style:italic;font-size:19px;line-height:1.4;color:var(--accent);transition:opacity .25s ease}
+.where{margin-top:6px;font-size:13px;color:var(--muted)}
+.row{margin-top:16px;padding-top:14px;border-top:1.5px solid var(--soft);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.note{font-size:13px;color:var(--muted)}
+button{font-family:inherit;font-size:14px;font-weight:600;color:#fff;background:var(--accent);border:0;border-radius:99px;padding:9px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{background:#6a4f94}
+.dot{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.85}
+</style></head><body><div class="wrap"><div class="card">
+<div class="top"><div class="hi" id="hi"></div><div class="day" id="day"></div></div>
+<div class="tag">Not sure where to start? Just this</div>
+<div class="pick" id="pick"></div>
+<div class="where" id="where"></div>
+<div class="row"><div class="note">One is enough. The rest can wait.</div><button id="btn" type="button"><span class="dot"></span>Pick another</button></div>
+</div></div>
+<script>
+const picks=[
+["Do one 2 minute Thing.","Today page, Quick Wins"],
+["Move one Thing into Today. Just one.","Brain Dump page, Sort It Out"],
+["Write one line about today.","Journal page"],
+["Send a short hello to someone.","People page, Catch Up Soon"],
+["Do one rhythm that says ready again.","Rhythms page"],
+["Dump everything on your mind. Sort nothing.","Brain Dump page"],
+["Write the next step for one project.","Projects page"],
+["Check what renews this week.","Money page, Subscriptions"],
+["Pick something fun from your Want To list.","Want To List page"],
+["Do the first step of one Thing and stop.","Today page"],
+["Look at your Done Pile. You did that.","Brain Dump page, Done Pile"],
+["Pick a Low Energy Thing from the couch.","Today page, Low Energy"],
+["Add one small win to today.","Journal page"],
+["Cancel one subscription marked Not Really.","Money page, Worth It?"],
+["Rest. That counts as picking one too.","Anywhere, really"]
+];
+let last=-1;
+function show(i){
+ const p=document.getElementById('pick'),w=document.getElementById('where');
+ p.style.opacity=0;
+ setTimeout(()=>{p.textContent=picks[i][0];w.textContent='Where: '+picks[i][1];p.style.opacity=1;},180);
+ last=i;
+}
+const n=new Date(),h=n.getHours();
+document.getElementById('hi').textContent=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+document.getElementById('day').textContent=n.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
+const doy=Math.floor((n-new Date(n.getFullYear(),0,0))/864e5);
+show(doy%picks.length);
+document.getElementById('btn').addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*picks.length)}while(i===last);show(i);});
+</script></body></html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tonight's Prompt</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--card:#fffdfe;--ink:#2f2346;--muted:#7a6c92;--accent:#7b5ea7;--soft:#e6dcf3;--line:#d9cdea}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent;font-family:'Lora',Georgia,serif;color:var(--ink)}
+.wrap{padding:10px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px 22px;max-width:520px;margin:0 auto;text-align:center}
+.tag{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.date{font-size:15px;color:var(--muted);margin-top:4px}
+.dot{width:36px;height:2px;background:var(--soft);margin:14px auto}
+.q{font-size:22px;line-height:1.4;font-weight:600}
+.cta{margin-top:14px;font-style:italic;font-size:16px;color:var(--accent)}
+</style></head><body><div class="wrap"><div class="card">
+<div class="tag">Tonight's prompt</div>
+<div class="date" id="date"></div>
+<div class="dot"></div>
+<div class="q" id="q"></div>
+<div class="cta">Write one line. That counts.</div>
+</div></div>
+<script>
+const p=["What made today a little easier?","One thing you did that you did not plan to do.","What are you glad you skipped today?","Who made you smile today?","What was the best thing you ate?","One small thing you finished.","What would you tell yourself this morning?","What felt light today?","What took more energy than you expected?","One thing you noticed outside.","What are you looking forward to this week?","What can wait until tomorrow?","A song, show or book that fit your mood.","What did you do just for fun?","One thing that went better than you thought.","What would make tomorrow ten percent easier?","Something you said yes to. Was it worth it?","Something you said no to. How did it feel?","What did you learn today, big or tiny?","Where did your time actually go?","One thing you are proud of, even if it is small.","What do you want more of this month?","What do you want less of this month?","Who do you want to catch up with?","What was the best part of your evening?","One worry you can set down tonight.","What made you laugh?","A place you want to go soon.","What did you need more of today?","One thing you would happily do again.","Describe today in three words."];
+function tick(){const n=new Date();document.getElementById('date').textContent=n.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});document.getElementById('q').textContent=p[n.getDate()-1];}
+tick();setInterval(tick,60000);
+</script></body></html>
