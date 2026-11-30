@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kindral footer</title><style>
+:root{--bg:#F3EEF7;--c1:#EAE1F2;--c2:#D7C7E6;--c3:#B9A1D2;--acc:#8E74AE;--deep:#6A5089;--ink:#47365C;--mid:#7A6694}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:transparent}
+body{font-family:Georgia,"Times New Roman",serif;color:var(--ink);overflow:hidden}
+a{color:inherit;text-decoration:none}
+.bar{display:flex;align-items:stretch;height:100vh;min-height:150px;background:var(--bg);border-radius:20px;overflow:hidden;container-type:inline-size}
+.side{position:relative;display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);min-width:0;padding:clamp(10px,2vh,22px) clamp(14px,2.6vw,36px);transition:background .25s}
+.side:hover,.side:focus-visible{background:var(--c1);outline:none}
+.l{flex:1.3 1 0}.r{flex:1 1 0}.r .tx{min-width:200px}
+.dv{flex:0 0 1px;margin:18px 0;background:var(--c2)}
+.img{flex:0 0 auto;height:88%;max-height:300px;display:flex;align-items:center;justify-content:center;position:relative}
+.img img{height:100%;width:auto;display:block;filter:drop-shadow(0 10px 18px rgba(0,0,0,.14));transition:transform .35s}
+.side:hover .img img{transform:translateY(-4px) rotate(-1deg)}
+.r .img{height:auto;width:42%;max-width:340px;flex:0 1 42%}.r .img img{width:100%;height:auto}
+.halo{position:absolute;inset:8% -6%;border-radius:999px 999px 18px 18px;background:var(--c2);z-index:-1}
+.img{z-index:0}
+.tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:clamp(4px,.7vh,8px)}
+.kick{font-size:clamp(9px,.95vw,11px);letter-spacing:.3em;text-transform:uppercase;color:var(--mid);display:flex;align-items:center;gap:8px}
+.kick svg{width:clamp(14px,1.4vw,18px);height:clamp(14px,1.4vw,18px);stroke:var(--acc)}
+h2{font-weight:400;font-style:italic;font-size:clamp(18px,2.5vw,32px);line-height:1.1}
+h2 em{color:var(--deep)}
+.line{font-size:clamp(11px,1.15vw,14px);font-style:italic;color:var(--mid);line-height:1.4;max-width:52ch}
+.mods{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.mods i{font-style:normal;font-size:clamp(10px,.95vw,12px);padding:4px 10px;border-radius:999px;background:#fff;border:1px solid var(--c2);color:var(--deep);white-space:nowrap}
+.go{align-self:flex-start;font-size:clamp(11px,1.15vw,13.5px);font-style:italic;color:var(--deep);border-bottom:1px solid var(--c3);padding-bottom:1px;margin-top:4px;white-space:nowrap;transition:border-color .2s}
+.side:hover .go{border-color:var(--deep)}
+.ar{display:inline-block;transition:transform .2s}.side:hover .ar{transform:translateX(3px)}
+.stat{display:flex;gap:clamp(10px,1.6vw,22px);margin-top:2px}
+.stat div{font-size:clamp(10px,.95vw,12px);color:var(--mid);font-style:italic}
+.stat b{display:block;font-style:normal;font-weight:400;font-size:clamp(16px,1.9vw,24px);color:var(--deep)}
+@container (max-width:1100px){.mods i:nth-child(n+5){display:none}.r .img{display:none}}
+@container (max-width:820px){.mods,.stat{display:none}.r .img{display:none}}
+@container (max-width:600px){.bar{flex-direction:column;height:auto;min-height:0}.dv{margin:0 18px;flex:0 0 1px;height:1px}.line{display:none}.img{height:120px}.side{padding:12px 16px}}
+@media (prefers-reduced-motion:reduce){.img img,.ar{transition:none}}
+.badge{flex:0 0 auto;height:62%;max-height:150px;aspect-ratio:3/4;border-radius:999px 999px 18px 18px;background:var(--c2);display:flex;align-items:center;justify-content:center;transition:background .25s,transform .35s}
+.side:hover .badge{background:var(--c3);transform:translateY(-3px)}
+.badge svg{width:46%;height:46%;stroke:#fff}
+.r .badge{height:58%;max-height:130px;aspect-ratio:1;border-radius:50%}
+@container (max-width:1100px){.r .badge{display:none}}
+@container (max-width:600px){.badge{height:96px}.l .badge{display:none}}
+</style></head><body>
+<div class="bar">
+<a class="side l" href="https://kindral.gumroad.com/l/type-B-life-os" target="_blank" rel="noopener">
+ <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" />
+  <path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" />
+  <path d="M4 18v2" />
+  <path d="M20 18v2" />
+  <path d="M12 4v9" /></svg></div>
+ <div class="tx">
+  <div class="kick"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3" />
+  <path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" />
+  <path d="M4 18v2" />
+  <path d="M20 18v2" />
+  <path d="M12 4v9" /></svg>type b life os</div>
+  <h2>your journal, <em>meet the rest of your life</em></h2>
+  <div class="line">Type B Life OS keeps this same one-line journal and adds a no-guilt to-do list, projects, chores on a loop, people to catch up with and an honest monthly money total.</div>
+  <div class="mods"><i>Today</i><i>Brain Dump</i><i>Projects</i><i>Journal</i><i>Rhythms</i><i>People</i><i>Money</i><i>Want To List</i></div>
+  <span class="go">Get Type B Life OS <span class="ar">&rarr;</span></span>
+ </div>
+</a>
+<div class="dv"></div>
+<a class="side r" href="https://kindral.gumroad.com" target="_blank" rel="noopener">
+ <div class="badge"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" />
+  <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+  <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" />
+  <path d="M2 7h20" />
+  <path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7" /></svg></div>
+ <div class="tx">
+  <div class="kick">kindral studio</div>
+  <h2>more <em>calm systems</em></h2>
+  <div class="line">Planners for home, family and everyday life, all in the same quiet style. Nothing shouts, nothing goes red.</div>
+  <span class="go">Browse the Kindral store <span class="ar">&rarr;</span></span>
+ </div>
+</a>
+</div>
+</body></html>
