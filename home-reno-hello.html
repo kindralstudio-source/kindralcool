@@ -1,61 +1,89 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>dreamer hello</title><style>
-:root{--bg:#F4F4F2;--c1:#E6E6E4;--c2:#C9C9C6;--c3:#A9A9A6;--acc:#5C5C59;--deep:#333331;--ink:#262625;--mid:#6B6B68}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:transparent}
-body{font-family:Georgia,"Times New Roman",serif;color:var(--ink);overflow:hidden}
-a{color:inherit;text-decoration:none}
-.bar{position:relative;display:flex;align-items:stretch;height:100vh;min-height:84px;background:var(--bg);border-radius:20px;overflow:hidden;container-type:inline-size}
-.side{position:relative;display:flex;align-items:center;gap:clamp(12px,2.2vw,30px);min-width:0;padding:clamp(8px,1.6vh,16px) clamp(14px,2.6vw,34px);cursor:pointer;transition:background .25s}
-.side:hover,.side:focus-visible{background:var(--c1);outline:none}
-.l{flex:1.15 1 0}.r{flex:1 1 0;justify-content:flex-end;text-align:right}
-.solo{flex:1 1 auto}
-.arch{flex:0 0 auto;height:78%;aspect-ratio:3/4;max-height:96px;border-radius:999px 999px 10px 10px;background:var(--c2);display:flex;align-items:center;justify-content:center;color:#fff;font-size:clamp(16px,2vw,26px);transition:background .25s}
-.side:hover .arch{background:var(--c3)}
-.arch.circ{aspect-ratio:1;height:64%;max-height:76px;border-radius:50%}
-.arch svg{width:52%;height:52%}
-.hi{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
-.greet{font-size:clamp(9px,1vw,11px);letter-spacing:.3em;text-transform:uppercase;color:var(--mid)}
-.hi h1{font-weight:400;font-style:italic;font-size:clamp(17px,2.4vw,30px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hi h1 em{color:var(--deep)}
-.hi .pill{align-self:flex-start}
-.sub{font-size:clamp(10px,1.05vw,12.5px);font-style:italic;color:var(--mid);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rt{display:flex;flex-direction:column;align-items:flex-end;gap:5px;min-width:0}
-.kick{font-size:clamp(9px,1vw,11px);letter-spacing:.3em;text-transform:uppercase;color:var(--mid)}
-.tip{font-size:clamp(12px,1.3vw,15px);font-style:italic;line-height:1.35;max-width:44ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pill{font-size:clamp(11px,1.15vw,13.5px);font-style:italic;color:var(--deep);white-space:nowrap;display:inline-flex;align-items:center;gap:7px;margin-top:4px;border-bottom:1px solid var(--c3);padding-bottom:1px;max-width:100%;overflow:hidden;text-overflow:ellipsis;transition:border-color .2s}
-.side:hover .pill{border-color:var(--deep)}
-.ar{transition:transform .2s}.side:hover .ar{transform:translateX(3px)}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--acc);flex:none;animation:pu 2.2s ease-in-out infinite}
-
-@keyframes pu{50%{opacity:.3;transform:scale(.7)}}
-.dv{flex:0 0 1px;margin:14px 0;background:var(--c2)}
-.steps{flex:1 1 auto;min-width:0;display:flex;gap:clamp(8px,1.4vw,18px);justify-content:center}
-.st{display:flex;align-items:center;gap:8px;font-size:clamp(11px,1.15vw,13.5px);min-width:0}
-.st b{flex:0 0 auto;width:clamp(20px,2vw,26px);height:clamp(20px,2vw,26px);border-radius:50%;background:#fff;border:1px solid var(--c3);display:flex;align-items:center;justify-content:center;font-weight:400;font-style:italic;color:var(--deep)}
-.st span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sv{width:1px;align-self:stretch;margin:14% 0;background:var(--c2)}
-.up{margin-left:auto;flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:5px;text-align:right;max-width:24%}
-.up p{font-size:clamp(10px,1.05vw,12.5px);font-style:italic;color:var(--mid);line-height:1.3}
-@container (max-width:900px){.tip{-webkit-line-clamp:1}.st:nth-child(5),.sv:nth-child(4){display:none}}
-@container (max-width:720px){.tip,.kick{display:none}.steps{display:none}.up{max-width:none}}
-@container (max-width:520px){.arch,.sub,.up p{display:none}.side{padding:8px 12px}.greet{letter-spacing:.2em}}
-@container (max-width:380px){.hi h1{font-size:16px}}
-@media (prefers-reduced-motion:reduce){.dot,.ar{animation:none;transition:none}}
-.ps{display:none}@container (max-width:560px){.pl{display:none}.ps{display:inline}}</style></head><body>
-<div class="bar">
-<a class="side l" href="https://kindral.gumroad.com/l/home-renovation-planner" target="_blank" rel="noopener">
-<div class="arch circ"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></div>
-<div class="hi"><div class="greet" id="g">hello there</div><h1>welcome home, <em>dreamer</em></h1><div class="sub">The home you dreamed, on budget. Get the full reno system.</div>
-<span class="pill"><span class="dot"></span><span class="pl">Get the Renovation Planner</span><span class="ps">Full system</span><span class="ar">&rarr;</span></span></div>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Renovation Planner | Kindral Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,400;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--ink:light-dark(#262625,#EDEAE4);--sub:light-dark(#6B6B68,#B4AFA8);--acc:light-dark(#5C5C59,#8D8D8B);--strong:light-dark(#333331,#C7C7C5);--line:light-dark(#C9C9C6,#545453);--paper:light-dark(#FFFFFF,#202020);--tint:light-dark(#F4F4F2,#2E2E2E);--tint2:light-dark(#E6E6E4,#3C3C3C);--hov:light-dark(#FAFAF9,#262626);--deep:light-dark(#333331,#525250)}
+*{box-sizing:border-box;margin:0;padding:0}:root{color-scheme:light dark}
+html,body{height:100%;background:transparent;overflow:hidden}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}svg{display:block}
+.w{position:relative;height:100vh;min-height:96px;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;background:var(--paper)}
+.half{position:relative;display:flex;flex-direction:column;min-width:0;padding:14px clamp(16px,2.2vw,30px);cursor:pointer;transition:background .25s ease}
+.l{justify-content:center;gap:5px}
+.r{background:var(--tint);border-left:1.5px solid var(--line);justify-content:space-between;gap:8px;padding-right:clamp(48px,4vw,58px)}
+.l:hover{background:var(--hov)}.r:hover{background:var(--tint2)}
+.half:focus-visible,.again:focus-visible{outline:2px solid var(--acc);outline-offset:-4px}
+.date,.lab{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--acc)}
+.greet{font-family:Lora,"Iowan Old Style",Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(20px,2.1vw,28px);line-height:1.1;letter-spacing:-.01em}
+.greet em{font-style:italic;color:var(--acc)}
+.sub{font-size:12px;line-height:1.4;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chip{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--sub);white-space:nowrap;min-width:0}.cv{overflow:hidden;text-overflow:ellipsis}
+.bar{position:relative;flex:0 0 64px;height:6px;border-radius:9px;background:var(--tint2);overflow:hidden}
+.bar b{position:absolute;inset:0 auto 0 0;width:var(--p,0%);background:var(--deep);border-radius:9px;transition:width 1.2s ease}
+.cta{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:4px;font-size:12.5px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;max-width:100%;transition:border-color .25s,transform .25s}
+.cta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cta b{font-weight:600;color:var(--strong)}
+.cta svg,.cs svg{flex:none;width:13px;height:13px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.l:hover .cta{border-color:var(--acc)}.l:hover .cta svg,.r:hover .cs svg{transform:translateX(3px)}
+.line{min-width:0}
+.txt{font-family:Lora,"Iowan Old Style",Georgia,serif;font-style:italic;font-size:clamp(14.5px,1.3vw,18px);line-height:1.35;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;transition:opacity .4s ease,filter .4s ease}
+.by{font-size:11px;color:var(--sub);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.by:empty{display:none}
+.fade .txt,.fade .by{opacity:0;filter:blur(3px)}
+.foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;min-width:0}
+.cap{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ct{font-family:Lora,Georgia,serif;font-style:italic;font-size:clamp(14px,1.25vw,16.5px);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cs{font-size:11.5px;color:var(--sub);display:flex;gap:6px;align-items:center;min-width:0}.cs span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r:hover .ct{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--acc)}
+.books{flex:none;display:flex;align-items:flex-end;gap:3px;padding:0 4px;border-bottom:3.5px solid var(--deep);border-radius:2px}
+.bk{display:block;width:12px;height:calc(var(--h)*.82px);background:var(--c);border-radius:3px 3px 1px 1px;position:relative;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.bk::after{content:"";position:absolute;left:3px;right:3px;top:8px;height:3px;border-radius:2px;background:var(--b)}
+.bk:nth-child(3){transform:rotate(-7deg);transform-origin:bottom left;margin-left:4px}
+.r:hover .bk{transform:translateY(-3px)}.r:hover .bk:nth-child(3){transform:rotate(-7deg) translateY(-3px)}
+.bk.on{animation:hop 5s ease-in-out infinite}.bk.on i{position:absolute;left:50%;top:-14px;width:10px;height:10px;margin-left:-5px;fill:var(--acc)}
+@keyframes hop{0%,82%,100%{transform:translateY(0)}88%{transform:translateY(-7px)}94%{transform:translateY(0)}}
+.again{position:absolute;top:10px;right:10px;z-index:2;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;display:grid;place-items:center;transition:transform .5s ease,border-color .2s}
+.again svg{width:14px;height:14px;fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.again:hover{border-color:var(--acc)}.again.spin{transform:rotate(360deg)}
+@media (max-width:760px){.books{display:none}.greet{font-size:clamp(19px,3.4vw,24px)}}
+@media (max-width:560px){.w{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.r{border-left:0;border-top:1.5px solid var(--line)}.again{top:auto;bottom:10px}
+ .sub,.chip,.by{display:none}.half{padding:10px 14px}.r{padding-right:52px}.txt{-webkit-line-clamp:1}.cs{display:none}}
+@media (min-width:561px) and (max-height:175px){.chip,.by{display:none}.sub{-webkit-line-clamp:1}}
+@media (min-width:561px) and (max-height:140px){.sub,.date{display:none}}
+@media (min-width:561px) and (max-height:118px){.chip,.by,.sub,.date,.lab{display:none}.greet{font-size:20px}.half{padding-top:10px!important;padding-bottom:10px!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style></head>
+<body><main class="w">
+<a class="half l" href="https://kindral.gumroad.com/l/home-renovation-planner" target="_blank" rel="noopener" aria-label="Get Home Renovation Planner">
+<div class="date">Today</div>
+<h1 class="greet">Hello</h1>
+<p class="sub">The home you dreamed, on budget. Get the full reno system.</p>
+<div class="chip"><span class="bar"><b></b></span><span class="cv"></span></div>
+<span class="cta"><span>A little piece of <b>Home Renovation Planner</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
 </a>
-<div class="dv"></div>
-<a class="side r" href="https://kindral.gumroad.com/l/home-family-collection" target="_blank" rel="noopener">
-<div class="rt"><div class="kick" id="k">a little tip</div><div class="tip" id="t">Check Over Budget before you buy anything.</div>
-<span class="pill"><span class="dot"></span><span class="pl">See the Home &amp; Family collection</span><span class="ps">Collection</span><span class="ar">&rarr;</span></span></div>
+<a class="half r" href="https://kindral.gumroad.com/l/home-family-collection" target="_blank" rel="noopener" aria-label="See The Home &amp; Family Collection">
+<div class="line" aria-live="polite"><div class="lab"></div><p class="txt"></p><div class="by"></div></div>
+<div class="foot"><span class="cap"><span class="ct">The Home &amp; Family Collection</span><span class="cs"><span>Seven home and family systems in one bundle</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></span><span class="books"><i class="bk" style="--c:#C8AD8F;--b:#8C6E52;--h:52" title="Home Management Planner"></i><i class="bk" style="--c:#5B7A99;--b:#DCE7F1;--h:60" title="Family Planner &amp; Organizer"></i><i class="bk" style="--c:#B19BC9;--b:#7A619A;--h:46" title="Pet Parent Planner"></i><i class="bk" style="--c:#8C6E52;--b:#EADCCB;--h:58" title="Moving Planner"></i><i class="bk" style="--c:#A9A9A6;--b:#333331;--h:50" title="Car Maintenance &amp; Ownership"></i><i class="bk" style="--c:#5B7A99;--b:#DCE7F1;--h:62" title="Family Caregiver Planner"></i><i class="bk on" style="--c:#A9A9A6;--b:#333331;--h:48" title="Home Renovation Planner"><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0L12 8 20 10 12 12 10 20 8 12 0 10 8 8Z"/></svg></i></i></span></div>
 </a>
-</div>
-<script>try{var n=new Date(),h=n.getHours(),T=[["Dream about tiles tomorrow. Sleep now."], ["Check Over Budget before you buy anything.", "Type in yesterday's receipts."], ["Get every price in writing."], ["Mark today's purchases Paid."], ["Rest. The dust will settle."]],s=h<5?0:h<12?1:h<17?2:h<21?3:4,D=["sunday","monday","tuesday","wednesday","thursday","friday","saturday"][n.getDay()];
-document.getElementById("g").textContent=["up late? hello","good morning","good afternoon","good evening","winding down"][s]+" \u00b7 "+D;
-var k=document.getElementById("k");if(k)k.textContent=["for tonight","for this morning","for this afternoon","for this evening","for tonight"][s];
-var t=document.getElementById("t");if(t){var a=T[s],d=Math.floor((n-new Date(n.getFullYear(),0,0))/864e5);t.textContent=a[d%a.length]}}catch(e){}</script>
+<button class="again" type="button" aria-label="Show another" title="Show another"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg></button>
+</main>
+<script>window.__K={"who": "dreamer", "chip": "year", "slots": [["Dream about tiles tomorrow. Sleep now."], ["Check Over Budget before you buy anything.", "Type in yesterday's receipts."], ["Get every price in writing."], ["Mark today's purchases Paid."], ["Rest. The dust will settle."]]};</script><script>(function(){var D=window.__K,root=document.querySelector('.w'),n=new Date(),h=n.getHours();
+var part=h<5?'night':h<12?'morning':h<17?'afternoon':h<21?'evening':'night';
+var g=D.greet?D.greet[part]:(part==='night'?'Still up, <em>'+D.who+'</em>?':'Good '+part+', <em>'+D.who+'</em>');
+document.querySelector('.greet').innerHTML=g;
+document.querySelector('.date').textContent=n.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+var y=n.getFullYear(),s=new Date(y,0,1),e=new Date(y+1,0,1),day=Math.floor((n-s)/864e5)+1,len=Math.round((e-s)/864e5),txt;
+if(D.chip==='y2027'&&y<2027){var left=Math.ceil((new Date(2027,0,1)-n)/864e5);txt=left===1?'2027 starts tomorrow':'2027 starts in '+left+' days';}
+else if(D.chip==='y2027'&&y===2027){txt='Week '+Math.min(52,Math.ceil(day/7))+' of 52 in your challenge';}
+else{var dl=len-day;txt='Day '+day+' \u00b7 '+(dl===0?'last day of '+y:dl+(dl===1?' day':' days')+' left in '+y);}
+document.querySelector('.chip .cv').textContent=txt;
+setTimeout(function(){document.querySelector('.bar b').style.setProperty('--p',(day/len*100).toFixed(1)+'%')},150);
+var it,lab=document.querySelector('.lab');
+if(D.slots){var si=h<5?0:h<12?1:h<17?2:h<21?3:4;it=D.slots[si].map(function(x){return [x,'']});lab.textContent=['for tonight','for this morning','for this afternoon','for this evening','for tonight'][si];}
+else{it=D.items;lab.textContent=D.lab;}
+var i=(day+(D.seed||0))%it.length,box=document.querySelector('.line'),t=box.querySelector('.txt'),b=box.querySelector('.by'),btn=document.querySelector('.again');
+function show(){t.textContent=it[i][0];b.textContent=it[i][1];t.title=it[i][0]}show();
+if(it.length<2){btn.style.display='none';return}
+btn.addEventListener('click',function(){box.classList.add('fade');btn.classList.add('spin');
+ setTimeout(function(){i=(i+1)%it.length;show();box.classList.remove('fade')},360);
+ setTimeout(function(){btn.classList.remove('spin')},520)});
+})();</script>
 </body></html>
