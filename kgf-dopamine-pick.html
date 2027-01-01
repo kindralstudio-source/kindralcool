@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pick For Me | Dopamine Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:transparent}
+body{font-family:"Lora",Georgia,"Times New Roman",serif;color:#F4F8FD;display:flex;align-items:stretch;justify-content:center;padding:6px}
+.card{position:relative;width:100%;max-width:980px;background:#15223B;border-radius:18px;padding:clamp(14px,3.2vw,24px);border:3px solid #8DB1D8;box-shadow:0 0 0 5px #0C1628;overflow:hidden}
+.card:before{content:"";position:absolute;inset:7px;border:1px solid #2C4670;border-radius:12px;pointer-events:none}
+.kicker{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#8DB1D8;font-weight:600}
+.title{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(17px,3.6vw,24px);line-height:1.2}
+.muted{color:#9DBBE0}
+.bar{display:flex;gap:5px;margin-top:10px}
+.bar i{flex:1;height:9px;border-radius:5px;background:#2C4670;transition:background .25s}
+.bar i.on{background:#8DB1D8}
+button{font-family:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border-radius:10px;padding:9px 14px;cursor:pointer;border:2px solid #8DB1D8;background:#0C1628;color:#F4F8FD;transition:transform .08s,background .2s}
+button:hover{background:#1D3051}
+button:active{transform:translateY(1px)}
+button.primary{background:#8DB1D8;color:#0C1628}
+button.primary:hover{background:#A9C5E6}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #C4D7EF;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stat{background:#0C1628;border-radius:12px;padding:8px 12px;min-width:92px}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#8DB1D8}
+.foot{margin-top:12px;font-size:11px;color:#6F8FB8;font-style:italic}
+
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.modes button.sel{background:#2C4670}
+.idea{margin-top:14px;background:#0C1628;border-radius:12px;padding:14px 16px;font-size:clamp(16px,3.4vw,20px);line-height:1.4;min-height:62px}
+.idea small{display:block;font-size:10px;letter-spacing:.3em;color:#8DB1D8;margin-bottom:4px}
+</style></head>
+<body><main class="card" aria-label="Pick For Me">
+<div class="kicker">Pick for me</div><div class="title">How long do you have?</div>
+<div class="modes" id="modes"><button data-m="5">5 min</button><button data-m="15" class="sel">15 min</button><button data-m="30">30 min</button><button data-m="60">60 min+</button></div>
+<div class="idea"><small id="lab">A 15 MINUTE TREAT</small><span id="txt">Press Roll for a treat idea.</span></div>
+<div class="row" style="margin-top:12px"><button class="primary" id="roll">Roll</button></div>
+<div class="foot">40 ideas built in. Add the ones you like to your menu with New Treat.</div>
+</main>
+<script>
+(function(){var I={"5": ["Step outside for five minutes of fresh air", "Make a really good cup of tea", "Play one favorite song loud", "Stretch for five minutes", "Text a friend something that made you laugh", "Water your plants", "Look at photos from a trip you loved", "Eat a piece of fruit slowly", "Do ten jumping jacks", "Light a candle and breathe"], "15": ["Take a short walk around the block", "Dance to three songs", "Do a fifteen-minute tidy with music on", "Sketch or doodle anything", "Read a chapter of a fun book", "Call someone you like", "Make a smoothie", "Sit in the sun with no phone", "Do a quick yoga flow", "Play a short game"], "30": ["Cook a simple meal you love", "Take a long shower with music", "Go to a cafe and people watch", "Play an instrument or learn a song", "Watch one episode of a comfort show", "Do a puzzle", "Go for a bike ride", "Write in a journal", "Bake something small", "Organize one drawer just because"], "60": ["Go to a park or a trail", "See a movie", "Visit a bookstore or library", "Take a class or a workshop", "Plan a small day trip", "Try a new recipe", "Go swimming", "Meet a friend for lunch", "Build something with your hands", "Spend an hour on a hobby you miss"]},m='15',last=-1;
+var bs=document.querySelectorAll('#modes button');
+for(var k=0;k<bs.length;k++)bs[k].addEventListener('click',function(){m=this.dataset.m;for(var j=0;j<bs.length;j++)bs[j].className=bs[j]===this?'sel':'';roll()});
+function roll(){var L=I[m],i;do{i=Math.floor(Math.random()*L.length)}while(i===last&&L.length>1);last=i;
+document.getElementById('lab').textContent=(m==='60'?'AN HOUR OR MORE':'A '+m+' MINUTE TREAT');document.getElementById('txt').textContent=L[i]}
+document.getElementById('roll').addEventListener('click',roll);})();
+</script></body></html>

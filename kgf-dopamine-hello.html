@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Press Start | Dopamine Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:transparent}
+body{font-family:"Lora",Georgia,"Times New Roman",serif;color:#F4F8FD;display:flex;align-items:stretch;justify-content:center;padding:6px}
+.card{position:relative;width:100%;max-width:980px;background:#15223B;border-radius:18px;padding:clamp(14px,3.2vw,24px);border:3px solid #8DB1D8;box-shadow:0 0 0 5px #0C1628;overflow:hidden}
+.card:before{content:"";position:absolute;inset:7px;border:1px solid #2C4670;border-radius:12px;pointer-events:none}
+.kicker{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#8DB1D8;font-weight:600}
+.title{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(17px,3.6vw,24px);line-height:1.2}
+.muted{color:#9DBBE0}
+.bar{display:flex;gap:5px;margin-top:10px}
+.bar i{flex:1;height:9px;border-radius:5px;background:#2C4670;transition:background .25s}
+.bar i.on{background:#8DB1D8}
+button{font-family:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border-radius:10px;padding:9px 14px;cursor:pointer;border:2px solid #8DB1D8;background:#0C1628;color:#F4F8FD;transition:transform .08s,background .2s}
+button:hover{background:#1D3051}
+button:active{transform:translateY(1px)}
+button.primary{background:#8DB1D8;color:#0C1628}
+button.primary:hover{background:#A9C5E6}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #C4D7EF;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stat{background:#0C1628;border-radius:12px;padding:8px 12px;min-width:92px}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#8DB1D8}
+.foot{margin-top:12px;font-size:11px;color:#6F8FB8;font-style:italic}
+
+.top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.clock{font-size:clamp(28px,6.5vw,42px);font-weight:700;letter-spacing:.04em;line-height:1}
+.greet{font-style:italic;font-size:clamp(15px,3vw,18px);margin-top:6px}
+.date{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#8DB1D8;margin-top:6px}
+.tip{margin-top:14px;background:#0C1628;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.5}
+.tip b{font-size:10px;letter-spacing:.3em;color:#8DB1D8;display:block;margin-bottom:2px}
+.up{margin-top:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-top:1px solid #2C4670;padding-top:12px}
+.up p{flex:1;min-width:180px;font-size:13.5px;line-height:1.45;color:#C4D7EF}
+.up a{text-decoration:none}
+</style></head>
+<body><main class="card" aria-label="Press Start | Dopamine Menu">
+<div class="top"><div><div class="kicker">Dopamine menu</div><div class="clock" id="clock">--:--</div>
+<div class="greet" id="greet">Welcome, hero</div><div class="date" id="date"></div></div></div>
+<div class="tip"><b>TIP OF THE DAY</b><span id="tip"></span></div>
+<div class="up"><p>Want to earn Gold from real habits and quests, then spend it in a full shop? That is Gamified Life OS.</p><a href="https://kindral.gumroad.com/l/gamified-life-os" target="_blank" rel="noopener"><button class="primary">Earn Gold from real habits</button></a></div>
+</main>
+<script>
+(function(){var TIPS=["Earn first, then treat. The points make the treat feel earned.", "Sides cost nothing. Add music or a podcast to a boring task.", "Pick a Starter when you have five minutes and no energy.", "Save Desserts for the big wins. They taste better that way.", "Keep your menu where you can see it on a hard day.", "A small win counts. The email you kept avoiding is worth 10.", "Swap a treat you never pick for one you actually want.", "Plan one Main for the weekend and earn it during the week.", "If scrolling is a Dessert, give it a price, not a ban.", "Bored? Open the menu before you open your phone.", "Add one new Starter every week to keep the menu fresh.", "Spend your points. A treat you never claim teaches nothing."];
+function pad(n){return n<10?'0'+n:n}
+function tick(){var n=new Date(),h=n.getHours(),m=n.getMinutes();
+document.getElementById('clock').textContent=((h%12)||12)+':'+pad(m)+(h<12?' AM':' PM');
+document.getElementById('greet').textContent=(h<5?'Still up, hero':h<12?'Good morning, hero':h<17?'Good afternoon, hero':'Good evening, hero');
+document.getElementById('date').textContent=n.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+var s=new Date(n.getFullYear(),0,0),d=Math.floor((n-s)/864e5);document.getElementById('tip').textContent=TIPS[d%TIPS.length];}
+tick();setInterval(tick,20000);})();
+</script></body></html>

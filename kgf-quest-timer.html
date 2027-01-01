@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quest Timer | Quest Log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:transparent}
+body{font-family:"Lora",Georgia,"Times New Roman",serif;color:#F4F8FD;display:flex;align-items:stretch;justify-content:center;padding:6px}
+.card{position:relative;width:100%;max-width:980px;background:#15223B;border-radius:18px;padding:clamp(14px,3.2vw,24px);border:3px solid #8DB1D8;box-shadow:0 0 0 5px #0C1628;overflow:hidden}
+.card:before{content:"";position:absolute;inset:7px;border:1px solid #2C4670;border-radius:12px;pointer-events:none}
+.kicker{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#8DB1D8;font-weight:600}
+.title{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(17px,3.6vw,24px);line-height:1.2}
+.muted{color:#9DBBE0}
+.bar{display:flex;gap:5px;margin-top:10px}
+.bar i{flex:1;height:9px;border-radius:5px;background:#2C4670;transition:background .25s}
+.bar i.on{background:#8DB1D8}
+button{font-family:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border-radius:10px;padding:9px 14px;cursor:pointer;border:2px solid #8DB1D8;background:#0C1628;color:#F4F8FD;transition:transform .08s,background .2s}
+button:hover{background:#1D3051}
+button:active{transform:translateY(1px)}
+button.primary{background:#8DB1D8;color:#0C1628}
+button.primary:hover{background:#A9C5E6}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #C4D7EF;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stat{background:#0C1628;border-radius:12px;padding:8px 12px;min-width:92px}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#8DB1D8}
+.foot{margin-top:12px;font-size:11px;color:#6F8FB8;font-style:italic}
+
+.head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.time{font-size:clamp(38px,9vw,58px);font-weight:700;letter-spacing:.04em;line-height:1;font-variant-numeric:tabular-nums}
+.hp{display:flex;align-items:center;gap:10px;margin-top:12px}
+.hp .lbl{font-size:10px;letter-spacing:.3em;color:#8DB1D8;font-weight:700}
+.hp .bar{flex:1;margin-top:0}
+.hp .bar i{height:14px}
+.modes button{padding:7px 12px}
+.modes button.sel{background:#2C4670}
+.actions{margin-top:14px}
+.stats{margin-top:14px}
+.state{font-size:13px;font-style:italic;color:#C4D7EF;margin-top:8px;min-height:18px}
+</style></head>
+<body><main class="card" aria-label="Focus Run timer">
+<div class="head">
+  <div>
+    <div class="kicker">Focus Run</div>
+    <div class="time" id="time" aria-live="off">25:00</div>
+  </div>
+  <div class="row modes" role="group" aria-label="Run length">
+    <button data-m="15">15 min</button><button data-m="25" class="sel">25 min</button><button data-m="50">50 min</button>
+  </div>
+</div>
+<div class="hp"><span class="lbl">BOSS HP</span><div class="bar" id="hp" aria-hidden="true"></div></div>
+<div class="state" id="state" role="status">Pick a quest, then start the run. Every minute is one hit.</div>
+<div class="row actions">
+  <button class="primary" id="go">Start run</button>
+  <button id="reset">Reset</button>
+</div>
+<div class="row stats">
+  <div class="stat"><span>Runs today</span><b id="rt">0</b></div>
+  <div class="stat"><span>Minutes today</span><b id="mt">0</b></div>
+  <div class="stat"><span>All runs</span><b id="ra">0</b></div>
+</div>
+<div class="foot">Saved in this browser only. A cleared run is a great moment to press Complete on the quest you worked on.</div>
+</main>
+<script>
+(function(){
+  var K='kgf-quest-timer-v1',st={};
+  try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){st={}}
+  function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+  function day(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+  if(st.day!==day()){st.day=day();st.runsToday=0;st.minsToday=0}
+  st.mins=st.mins||25;st.runsAll=st.runsAll||0;st.runsToday=st.runsToday||0;st.minsToday=st.minsToday||0;
+  // running: endAt (ms). paused: left (ms)
+  var $=function(id){return document.getElementById(id)},hp=$('hp'),iv=null;
+  for(var i=0;i<10;i++)hp.appendChild(document.createElement('i'));
+  function total(){return st.mins*60000}
+  function left(){if(st.endAt)return Math.max(0,st.endAt-Date.now());if(st.left!=null)return st.left;return total()}
+  function fmt(ms){var s=Math.ceil(ms/1000),m=Math.floor(s/60);s%=60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+  function chime(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var c=new A();[523,659,784].forEach(function(f,i){var o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.0001,c.currentTime+i*.18);g.gain.exponentialRampToValueAtTime(.2,c.currentTime+i*.18+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+i*.18+.5);o.start(c.currentTime+i*.18);o.stop(c.currentTime+i*.18+.55)})}catch(e){}}
+  function render(){
+    var l=left(),frac=l/total(),on=Math.ceil(frac*10-1e-9);
+    $('time').textContent=fmt(l);
+    var bs=hp.children;for(var j=0;j<10;j++)bs[j].className=j<on?'on':'';
+    $('go').textContent=st.endAt?'Pause':(st.left!=null&&st.left<total()?'Resume':'Start run');
+    $('rt').textContent=st.runsToday;$('mt').textContent=st.minsToday;$('ra').textContent=st.runsAll;
+    var ms=document.querySelectorAll('.modes button');
+    for(var k=0;k<ms.length;k++){ms[k].className=(+ms[k].dataset.m===st.mins)?'sel':'';ms[k].disabled=!!st.endAt}
+  }
+  function finish(){
+    st.endAt=null;st.left=null;st.runsToday++;st.runsAll++;st.minsToday+=st.mins;save();
+    $('state').textContent='Run cleared. Boss down. Take a five-minute break.';chime();stop();render();
+  }
+  function loop(){if(st.endAt&&left()<=0){finish();return}render()}
+  function startLoop(){stop();iv=setInterval(loop,250)}
+  function stop(){if(iv){clearInterval(iv);iv=null}}
+  $('go').addEventListener('click',function(){
+    if(st.endAt){st.left=left();st.endAt=null;stop();$('state').textContent='Paused. The boss is waiting.'}
+    else{st.endAt=Date.now()+left();st.left=null;startLoop();$('state').textContent='Run in progress. Stay on one quest until the bar is empty.'}
+    save();render();
+  });
+  $('reset').addEventListener('click',function(){st.endAt=null;st.left=null;stop();save();$('state').textContent='Reset. Pick a quest, then start the run.';render()});
+  var ms=document.querySelectorAll('.modes button');
+  for(var k=0;k<ms.length;k++)ms[k].addEventListener('click',function(){if(st.endAt)return;st.mins=+this.dataset.m;st.left=null;save();render()});
+  if(st.endAt){if(left()<=0)finish();else{startLoop();$('state').textContent='Run in progress. Stay on one quest until the bar is empty.'}}
+  render();
+})();
+</script></body></html>
