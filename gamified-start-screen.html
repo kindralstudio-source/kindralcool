@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start Screen | Gamified Life OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:transparent}
+body{font-family:"Lora",Georgia,"Times New Roman",serif;color:#F4F8FD;display:flex;align-items:stretch;justify-content:center;padding:6px}
+.card{position:relative;width:100%;max-width:980px;background:#15223B;border-radius:18px;padding:clamp(14px,3.2vw,24px);border:3px solid #8DB1D8;box-shadow:0 0 0 5px #0C1628;overflow:hidden}
+.card:before{content:"";position:absolute;inset:7px;border:1px solid #2C4670;border-radius:12px;pointer-events:none}
+.kicker{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#8DB1D8;font-weight:600}
+.title{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(17px,3.6vw,24px);line-height:1.2}
+.muted{color:#9DBBE0}
+.bar{display:flex;gap:5px;margin-top:10px}
+.bar i{flex:1;height:9px;border-radius:5px;background:#2C4670;transition:background .25s}
+.bar i.on{background:#8DB1D8}
+button{font-family:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border-radius:10px;padding:9px 14px;cursor:pointer;border:2px solid #8DB1D8;background:#0C1628;color:#F4F8FD;transition:transform .08s,background .2s}
+button:hover{background:#1D3051}
+button:active{transform:translateY(1px)}
+button.primary{background:#8DB1D8;color:#0C1628}
+button.primary:hover{background:#A9C5E6}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #C4D7EF;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stat{background:#0C1628;border-radius:12px;padding:8px 12px;min-width:92px}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#8DB1D8}
+.foot{margin-top:12px;font-size:11px;color:#6F8FB8;font-style:italic}
+
+.top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.clock{font-size:clamp(30px,7vw,46px);font-weight:700;letter-spacing:.04em;line-height:1}
+.greet{font-style:italic;font-size:clamp(15px,3vw,18px);margin-top:6px}
+.date{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#8DB1D8;margin-top:6px}
+.tip{margin-top:14px;background:#0C1628;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.5}
+.tip b{font-size:10px;letter-spacing:.3em;color:#8DB1D8;display:block;margin-bottom:2px}
+.intent{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.intent input{flex:1;min-width:160px;font-family:inherit;font-size:14px;background:#0C1628;color:#F4F8FD;border:2px solid #2C4670;border-radius:10px;padding:9px 12px}
+.intent input::placeholder{color:#6F8FB8}
+.name{cursor:pointer;text-decoration:underline dotted #8DB1D8;text-underline-offset:4px}
+.saved{font-size:11px;color:#8DB1D8;min-height:14px;margin-top:4px}
+</style></head>
+<body><main class="card" aria-label="Start screen">
+<div class="top">
+  <div>
+    <div class="kicker">Press start</div>
+    <div class="clock" id="clock">--:--</div>
+    <div class="greet" id="greet">Welcome back, <span class="name" id="name" role="button" tabindex="0" title="Tap to change your player name">hero</span></div>
+    <div class="date" id="date"></div>
+  </div>
+  <div class="stat" title="How much of today has passed">
+    <span>Day progress</span><b id="pct">0%</b>
+    <div class="bar" id="daybar" aria-hidden="true"></div>
+  </div>
+</div>
+<div class="tip"><b>TIP OF THE DAY</b><span id="tip"></span></div>
+<div class="intent">
+  <input id="intentIn" maxlength="90" placeholder="Today's main quest, in one line" aria-label="Today's main quest">
+  <button class="primary" id="saveBtn">Lock it in</button>
+</div>
+<div class="saved" id="saved" role="status"></div>
+<div class="foot">Saved in this browser only. Your Notion data is untouched.</div>
+</main>
+<script>
+(function(){
+  var K='kgl-start-v1', st={};
+  try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){st={}}
+  function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+  var TIPS=["Five moves a day is a full run. More is a bonus, not the bar.","Stuck? Shrink the move until it feels silly, then do that.","A Save Point at night counts as a day played, even with no moves.","Bosses fall to boring repetition. Link a boss to a move you already do.","Spend your Gold. A reward you never claim teaches your brain nothing.","Missed a day? Nothing breaks. Just play today.","Pick one quest you have dodged for a week and make it a Side quest.","Big moves are for the days you have energy. Quick moves are for every day.","Level 5 comes fast. Level 30 is a year. Both are the point.","Rename a boring chore into a quest name. It genuinely helps.","Check the Loot Shop on Sunday and pick what you are saving for.","Do your hardest move first while your willpower is full.","One Side quest a day adds 900 XP a month.","Your skills level on their own. Look at the Skill Tree once a week.","Tired? Do the bad-day version. Showing up is the habit.","Pair a new move with an old one: after coffee, then read a page.","Epic quests deserve a real reward. Set one before you start.","Trophies unlock by themselves. You never have to chase them.","If a quest sits untouched for two weeks, split it into two.","Weekly Camp is ten minutes. It saves you hours of drifting.","Keep Today's Run short enough that you can clear it on a bad day.","A new season starts each quarter. Fresh track, same hero.","Log the win even if it felt small. Small wins stack.","Plan tomorrow's main quest tonight, then sleep on it.","When a move gets easy, make it Standard. Growth is the game.","Celebrate a level up out loud. Seriously.","Use the Side Quest Dice when you cannot decide.","A quest without a due date is a wish. Give it a day.","Rest days are part of the run. Champions rest too.","You are the main character here. Play like it."];
+  var doy=function(d){var s=new Date(d.getFullYear(),0,0);return Math.floor((d-s)/864e5)};
+  var today=function(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+  var bar=document.getElementById('daybar');
+  for(var i=0;i<10;i++){bar.appendChild(document.createElement('i'))}
+  function pad(n){return n<10?'0'+n:n}
+  function tick(){
+    var n=new Date(),h=n.getHours(),m=n.getMinutes();
+    document.getElementById('clock').textContent=((h%12)||12)+':'+pad(m)+(h<12?' AM':' PM');
+    var g=h<5?'Still up, ':h<12?'Good morning, ':h<17?'Good afternoon, ':'Good evening, ';
+    document.getElementById('greet').firstChild.nodeValue=g;
+    document.getElementById('date').textContent=n.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+    var p=Math.round((h*60+m)/1440*100);
+    document.getElementById('pct').textContent=p+'%';
+    var on=Math.round(p/10),bs=bar.children;
+    for(var j=0;j<10;j++){bs[j].className=j<on?'on':''}
+    document.getElementById('tip').textContent=TIPS[doy(n)%TIPS.length];
+  }
+  var nm=document.getElementById('name');
+  nm.textContent=st.name||'hero';
+  nm.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();nm.click()}});
+  nm.addEventListener('click',function(){
+    var f=document.createElement('input');
+    f.value=st.name||'';f.maxLength=24;f.placeholder='your name';f.setAttribute('aria-label','Player name');
+    f.style.cssText='font:inherit;font-style:italic;width:9em;background:#0C1628;color:#F4F8FD;border:2px solid #8DB1D8;border-radius:8px;padding:2px 8px';
+    nm.replaceWith(f);f.focus();
+    var done=function(){st.name=f.value.trim();save();nm.textContent=st.name||'hero';if(f.parentNode)f.replaceWith(nm)};
+    f.addEventListener('blur',done);
+    f.addEventListener('keydown',function(e){if(e.key==='Enter')f.blur()});
+  });
+  var inp=document.getElementById('intentIn'),msg=document.getElementById('saved');
+  if(st.intentDay===today()&&st.intent){inp.value=st.intent;msg.textContent='Main quest locked in for today.'}
+  function lock(){st.intent=inp.value.trim();st.intentDay=today();save();msg.textContent=st.intent?'Main quest locked in for today.':'Cleared.'}
+  document.getElementById('saveBtn').addEventListener('click',lock);
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter')lock()});
+  tick();setInterval(tick,15000);
+})();
+</script></body></html>

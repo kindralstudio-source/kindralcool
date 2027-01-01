@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Side Quest Dice | Gamified Life OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:transparent}
+body{font-family:"Lora",Georgia,"Times New Roman",serif;color:#F4F8FD;display:flex;align-items:stretch;justify-content:center;padding:6px}
+.card{position:relative;width:100%;max-width:980px;background:#15223B;border-radius:18px;padding:clamp(14px,3.2vw,24px);border:3px solid #8DB1D8;box-shadow:0 0 0 5px #0C1628;overflow:hidden}
+.card:before{content:"";position:absolute;inset:7px;border:1px solid #2C4670;border-radius:12px;pointer-events:none}
+.kicker{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#8DB1D8;font-weight:600}
+.title{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(17px,3.6vw,24px);line-height:1.2}
+.muted{color:#9DBBE0}
+.bar{display:flex;gap:5px;margin-top:10px}
+.bar i{flex:1;height:9px;border-radius:5px;background:#2C4670;transition:background .25s}
+.bar i.on{background:#8DB1D8}
+button{font-family:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border-radius:10px;padding:9px 14px;cursor:pointer;border:2px solid #8DB1D8;background:#0C1628;color:#F4F8FD;transition:transform .08s,background .2s}
+button:hover{background:#1D3051}
+button:active{transform:translateY(1px)}
+button.primary{background:#8DB1D8;color:#0C1628}
+button.primary:hover{background:#A9C5E6}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #C4D7EF;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stat{background:#0C1628;border-radius:12px;padding:8px 12px;min-width:92px}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#8DB1D8}
+.foot{margin-top:12px;font-size:11px;color:#6F8FB8;font-style:italic}
+
+.wrap{display:flex;gap:clamp(14px,3vw,24px);align-items:center;flex-wrap:wrap}
+.die{flex:0 0 auto;width:96px;height:96px;border-radius:20px;background:#E4EDF8;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:14px;box-shadow:inset 0 -6px 0 #B7CBE4}
+.die i{width:16px;height:16px;border-radius:50%;background:#15223B;place-self:center;visibility:hidden}
+.die i.on{visibility:visible}
+.die.roll{animation:spin .6s ease-out}
+@keyframes spin{0%{transform:rotate(0) scale(.9)}60%{transform:rotate(300deg) scale(1.08)}100%{transform:rotate(360deg) scale(1)}}
+.q{flex:1;min-width:200px}
+.quest{font-size:clamp(17px,3.4vw,21px);font-weight:700;line-height:1.35;margin:6px 0 4px}
+.pay{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8DB1D8}
+.state{font-size:13px;font-style:italic;color:#C4D7EF;margin-top:6px;min-height:18px}
+.actions{margin-top:14px}
+.stats{margin-top:14px}
+</style></head>
+<body><main class="card" aria-label="Side Quest Dice">
+<div class="wrap">
+  <div class="die" id="die" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="q">
+    <div class="kicker">Side Quest Dice</div>
+    <div class="quest" id="quest">Roll the dice for today's side quest.</div>
+    <div class="pay" id="pay">Side quest · 30 XP · 15 Gold</div>
+    <div class="state" id="state" role="status"></div>
+  </div>
+</div>
+<div class="row actions">
+  <button class="primary" id="roll">Roll</button>
+  <button id="accept" disabled>Accept quest</button>
+  <button id="done" disabled>Quest cleared</button>
+</div>
+<div class="row stats">
+  <div class="stat"><span>Rerolls left</span><b id="rr">3</b></div>
+  <div class="stat"><span>Cleared</span><b id="cl">0</b></div>
+  <div class="stat"><span>This week</span><b id="wk">0</b></div>
+</div>
+<div class="foot">Saved in this browser only. Add the cleared quest to your Quest Board as a Side quest to bank the XP.</div>
+</main>
+<script>
+(function(){
+  var K='kgl-dice-v1',st={};
+  try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){st={}}
+  function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+  var Q=["Text someone you have not talked to in a month","Clear one shelf or one drawer","Take a 15-minute walk with no phone","Cook something you have never made","Fix one small thing that has bugged you for weeks","Read one chapter of anything","Write down three things that went right this week","Stretch for ten minutes","Unsubscribe from five emails you never open","Plan one fun thing for this weekend","Drink a full glass of water right now","Delete 30 photos you will never look at","Tidy your desk until it feels calm","Learn five words in a new language","Send a thank-you note to someone","Go outside and find something beautiful","Back up your phone","Water every plant you own","Make tomorrow's to-do list tonight","Do 20 squats, spread over the day","Cancel one subscription you forgot about","Listen to a full album with no skipping","Sort one pile of paper","Wipe down the fridge shelves","Call a family member just to talk","Try a new route on your usual walk","Sketch anything for ten minutes","Go to bed 30 minutes early","Pay one small bill you have been putting off","Empty your downloads folder"];
+  var FACES={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+  function day(d){d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+  function weekKey(){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return day(d)}
+  if(st.day!==day()){st.day=day();st.quest=null;st.face=null;st.accepted=false;st.done=false;st.rerolls=3;save()}
+  if(st.week!==weekKey()){st.week=weekKey();st.weekCount=0;save()}
+  st.cleared=st.cleared||0;st.weekCount=st.weekCount||0;if(st.rerolls==null)st.rerolls=3;
+  var die=document.getElementById('die'),$=function(id){return document.getElementById(id)};
+  function face(n){var p=die.children;for(var i=0;i<9;i++)p[i].className=FACES[n].indexOf(i)>-1?'on':''}
+  function render(){
+    face(st.face||5);
+    $('quest').textContent=st.quest||'Roll the dice for today\u2019s side quest.';
+    $('rr').textContent=st.rerolls;$('cl').textContent=st.cleared;$('wk').textContent=st.weekCount;
+    var r=$('roll'),a=$('accept'),d=$('done');
+    r.disabled=st.accepted||(st.quest&&st.rerolls<=0);
+    r.textContent=st.quest?'Reroll':'Roll';
+    a.disabled=!st.quest||st.accepted;
+    d.disabled=!st.accepted||st.done;
+    $('state').textContent=st.done?'Cleared. Nice run. Come back tomorrow for a new roll.':st.accepted?'Quest accepted. Clear it before midnight.':st.quest?(st.rerolls>0?'Accept it, or reroll.':'No rerolls left. This is your quest.'):'';
+  }
+  function pick(){var i,t=0;do{i=Math.floor(Math.random()*Q.length);t++}while(Q[i]===st.quest&&t<10);return Q[i]}
+  $('roll').addEventListener('click',function(){
+    if(st.quest){if(st.rerolls<=0)return;st.rerolls--}
+    st.quest=pick();st.face=1+Math.floor(Math.random()*6);save();
+    die.classList.remove('roll');void die.offsetWidth;die.classList.add('roll');render();
+  });
+  $('accept').addEventListener('click',function(){st.accepted=true;save();render()});
+  $('done').addEventListener('click',function(){st.done=true;st.cleared++;st.weekCount++;save();render()});
+  render();
+})();
+</script></body></html>
